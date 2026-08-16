@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plumbing Made Simple: Repairs, Costs, Maintenance & Emergency Help</title>
+<meta name="description" content="A practical home plumbing guide covering common plumbing problems, repair costs, maintenance, emergency steps, leak detection, drain clogs, water heaters, and when to call a plumber.">
+<meta property="og:title" content="Plumbing Made Simple: Repairs, Costs, Maintenance & Emergency Help">
+<meta property="og:description" content="Understand common plumbing problems, costs, maintenance, emergency actions, and when professional help is the safer choice.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --iron:#1c2a30;        /* dark pipe iron */
+    --copper:#b5602f;      /* copper accent */
+    --copper-light:#e0975f;
+    --gauge:#3f6b6b;       /* teal gauge dial */
+    --paper:#f4efe6;       /* warm fixture-catalog paper */
+    --paper-dim:#eae2d3;
+    --ink:#1c2a30;
+    --muted:#5b6a6a;
+    --line:#d8cdb8;
+    --white:#fffdf9;
+    --danger:#9c3b2c;
+    --warn:#a3711f;
+    --safe:#2f6b4f;
+    --radius:2px;
+    --max:1160px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',ui-sans-serif,system-ui,sans-serif;line-height:1.65;font-size:16px}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;color:var(--iron);line-height:1.08;letter-spacing:-.01em;margin:0}
+  .mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+  a{color:var(--copper);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .container{width:min(var(--max),92%);margin-inline:auto}
+
+  /* pipe divider */
+  .pipe-rule{height:10px;background:
+    repeating-linear-gradient(90deg,var(--iron) 0 4px, transparent 4px 26px),
+    linear-gradient(var(--iron),var(--iron));
+    background-size:26px 3px, 100% 3px; background-repeat:repeat-x; background-position:center;
+    opacity:.9}
+  .pipe-rule.copper{background-image:
+    repeating-linear-gradient(90deg,var(--copper) 0 4px, transparent 4px 26px),
+    linear-gradient(var(--copper),var(--copper))}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(244,239,230,.94);backdrop-filter:blur(8px);border-bottom:3px solid var(--iron)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:74px}
+  .brand{font-family:'Fraunces',serif;font-weight:700;font-size:1.25rem;color:var(--iron);display:flex;align-items:center;gap:.5rem}
+  .brand .valve{width:14px;height:14px;border-radius:50%;background:var(--copper);border:3px solid var(--iron)}
+  nav ul{display:flex;gap:1.6rem;list-style:none;padding:0;margin:0}
+  nav a{font-weight:600;color:var(--iron);font-size:.94rem;text-transform:uppercase;letter-spacing:.04em}
+  nav a:hover{color:var(--copper)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.85rem 1.3rem;border-radius:var(--radius);font-weight:700;border:2px solid var(--iron);transition:.15s ease;font-size:.92rem;text-transform:uppercase;letter-spacing:.03em}
+  .btn-primary{background:var(--iron);color:var(--paper)!important;text-decoration:none!important}
+  .btn-primary:hover{background:var(--copper);border-color:var(--copper);text-decoration:none}
+  .btn-secondary{border-color:var(--iron);background:transparent;color:var(--iron)!important;text-decoration:none!important}
+  .btn-secondary:hover{background:var(--iron);color:var(--paper)!important;text-decoration:none}
+
+  /* HERO */
+  .hero{padding:5rem 0 3.5rem;background:
+    radial-gradient(circle at 88% -10%, rgba(181,96,47,.16), transparent 45%),
+    var(--paper)}
+  .hero-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:3rem;align-items:start}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;color:var(--copper);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:.76rem;display:inline-flex;align-items:center;gap:.5rem}
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--copper);display:inline-block}
+  h1{font-size:clamp(2.3rem,5vw,3.6rem);margin:.8rem 0 1.1rem;font-weight:600}
+  h1 em{font-style:normal;color:var(--copper)}
+  .lead{font-size:1.12rem;color:var(--muted);max-width:640px}
+  .hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.7rem}
+
+  .gauge-card{background:var(--iron);color:var(--paper);border-radius:var(--radius);padding:1.7rem;position:relative;overflow:hidden}
+  .gauge-card::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 2px,transparent 2px 14px)}
+  .gauge-card h3{color:var(--paper);font-size:1.05rem;margin-bottom:.9rem;position:relative}
+  .gauge-card ul{list-style:none;margin:0;padding:0;position:relative}
+  .gauge-card li{display:flex;gap:.7rem;padding:.7rem 0;border-top:1px solid rgba(244,239,230,.15);font-size:.94rem}
+  .gauge-card li:first-child{border-top:none}
+  .gauge-card .num{font-family:'IBM Plex Mono',monospace;color:var(--copper-light);font-weight:600;flex-shrink:0}
+
+  .trust-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--iron);margin-top:2.8rem;border-radius:var(--radius);overflow:hidden}
+  .trust-item{background:var(--paper-dim);padding:1rem .8rem;font-family:'IBM Plex Mono',monospace;font-size:.8rem;font-weight:600;color:var(--iron);text-align:center;text-transform:uppercase;letter-spacing:.03em}
+
+  section{padding:4.2rem 0}
+  .section-head{max-width:760px;margin-bottom:2.2rem}
+  .section-intro{color:var(--muted);font-size:1.02rem;margin-top:.6rem}
+  h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:600}
+
+  .quick-answer{border:2px solid var(--iron);background:var(--white);border-radius:var(--radius);padding:1.3rem 1.5rem;margin:1.6rem 0 2.2rem;position:relative}
+  .quick-answer::before{content:"⚑";position:absolute;top:-14px;left:1.3rem;background:var(--copper);color:var(--white);width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+  .card{border:1px solid var(--line);background:var(--white);border-radius:var(--radius);padding:1.4rem}
+  .card h3{font-size:1.15rem}
+  .card p{margin:.55rem 0 0;color:var(--ink)}
+  .card p strong{color:var(--iron)}
+
+  .tag{display:inline-flex;align-items:center;gap:.35rem;font-family:'IBM Plex Mono',monospace;font-size:.7rem;font-weight:600;border-radius:999px;padding:.3rem .6rem;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.5rem}
+  .tag.danger{background:#f4e3de;color:var(--danger)}
+  .tag.warn{background:#f4ead2;color:var(--warn)}
+  .tag.safe{background:#dfeee3;color:var(--safe)}
+  .tag.neutral{background:var(--paper-dim);color:var(--muted)}
+
+  .problems-bg{background:var(--paper-dim);border-top:3px solid var(--iron);border-bottom:3px solid var(--iron)}
+
+  .cta{margin-top:2.6rem;background:var(--iron);color:var(--paper);border-radius:var(--radius);padding:2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+  .cta h3{color:var(--paper);font-size:1.3rem}
+  .cta p{color:#cdd7d7;margin:.4rem 0 0}
+
+  table.cost-table{width:100%;border-collapse:collapse;background:var(--white)}
+  .cost-table th,.cost-table td{border:1px solid var(--line);padding:.95rem 1rem;text-align:left;vertical-align:top;font-size:.95rem}
+  .cost-table th{background:var(--iron);color:var(--paper);font-family:'IBM Plex Mono',monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+  .cost-table tr:nth-child(even) td{background:var(--paper-dim)}
+
+  .checklist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem 1rem}
+  .checklist li{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:.85rem 1rem;font-size:.95rem;display:flex;gap:.6rem}
+  .checklist li::before{content:"○";color:var(--copper);font-weight:900;flex-shrink:0}
+
+  .emergency{background:var(--iron);color:var(--paper)}
+  .emergency h2{color:var(--paper)}
+  .emergency .section-intro{color:#c7d2d2}
+  .emergency-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+  .emergency .card{background:rgba(244,239,230,.06);border-color:rgba(244,239,230,.2);color:var(--paper)}
+  .emergency .card h3{color:var(--copper-light);font-size:1.05rem}
+  .emergency .card p{color:#e4e9e9}
+  .emergency .card p strong{color:var(--paper)}
+
+  details{border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.15rem;background:var(--white);margin:.7rem 0}
+  summary{cursor:pointer;color:var(--iron);font-weight:700;font-family:'Fraunces',serif;font-size:1.05rem}
+  summary::marker{color:var(--copper)}
+  details p{margin:.7rem 0 0;color:var(--muted)}
+
+  .references{font-size:.9rem;color:var(--muted)}
+  .references ul{padding-left:1.2rem}
+  .references em{display:block;margin-top:.8rem}
+
+  footer{background:var(--iron);color:#c7d2d2;padding:2.4rem 0;margin-top:1rem}
+  footer strong{color:var(--paper);font-family:'Fraunces',serif;font-size:1.15rem}
+  footer a{color:var(--copper-light)}
+
+  @media(max-width:900px){
+    .hero-grid,.grid-3,.grid-2,.emergency-grid,.trust-strip{grid-template-columns:1fr 1fr}
+    nav ul{display:none}
+  }
+  @media(max-width:640px){
+    .hero{padding-top:3rem}
+    .hero-grid,.grid-3,.grid-2,.emergency-grid,.trust-strip,.checklist{grid-template-columns:1fr}
+    .cta{flex-direction:column;align-items:flex-start}
+    h1{font-size:2.3rem}
+    .cost-table{font-size:.86rem}
+  }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Plumbing Made Simple: Repairs, Costs, Maintenance & Emergency Help","description":"A practical home plumbing guide covering common problems, repair costs, maintenance, emergency steps and when to call a plumber.","about":[{"@type":"Thing","name":"Residential plumbing"},{"@type":"Thing","name":"Plumbing maintenance"},{"@type":"Thing","name":"Plumbing repair"},{"@type":"Thing","name":"Emergency plumbing"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the most common plumbing problem?","acceptedAnswer":{"@type":"Answer","text":"Leaks, clogged drains, running toilets, water-pressure problems and water-heater issues are among the most common residential plumbing problems."}},{"@type":"Question","name":"How can I tell if my house has a hidden water leak?","acceptedAnswer":{"@type":"Answer","text":"Turn off intentional water use and check the water meter. If the reading changes while no water should be flowing, a hidden leak may be present."}},{"@type":"Question","name":"When is a plumbing problem an emergency?","acceptedAnswer":{"@type":"Answer","text":"Burst pipes, uncontrolled leaks, sewage backups, major water near electrical systems, main water-line failures and suspected gas leaks should be treated urgently."}},{"@type":"Question","name":"Should I repair plumbing myself or call a professional?","acceptedAnswer":{"@type":"Answer","text":"Simple visible tasks may be suitable for DIY, but hidden leaks, sewer problems, gas-line work, major pipe failures and complex water-heater repairs should be handled by qualified professionals."}}]}</script>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand"><span class="valve"></span> Home Plumbing Guide</div>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="#problems">Problems</a></li>
+        <li><a href="#costs">Costs</a></li>
+        <li><a href="#maintenance">Maintenance</a></li>
+        <li><a href="#emergency">Emergency</a></li>
+        <li><a href="#faq">FAQs</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary" href="#emergency">Emergency Steps</a>
+  </div>
+</header>
+<div class="pipe-rule"></div>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Homeowner Plumbing Resource</span>
+        <h1>Protect your home before a small drip becomes a <em>big repair</em></h1>
+        <p class="lead">A dripping faucet, slow drain, or small water stain can look harmless — until it becomes a larger leak, backup, or expensive repair. This guide explains what to watch for, what common plumbing problems mean, what repairs may cost, and when professional help is the safer call.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#problems">See Common Problems</a>
+          <a class="btn btn-secondary" href="#emergency">Emergency Steps</a>
+        </div>
+      </div>
+      <aside class="gauge-card">
+        <h3 class="mono">// Every homeowner should know</h3>
+        <ul>
+          <li><span class="num">01</span> Where the main water shutoff valve is located.</li>
+          <li><span class="num">02</span> How to recognize a leak, clog, or sewer backup.</li>
+          <li><span class="num">03</span> Which repairs are too risky for DIY.</li>
+          <li><span class="num">04</span> When water, sewage, electricity, or gas turns a repair into an emergency.</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="trust-strip">
+      <div class="trust-item">Leak Detection</div>
+      <div class="trust-item">Drain &amp; Sewer</div>
+      <div class="trust-item">Water Heaters</div>
+      <div class="trust-item">Emergency Safety</div>
+    </div>
+  </div>
+</section>
+
+<div class="pipe-rule copper"></div>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Start Here</span>
+      <h2>How a home plumbing system works</h2>
+      <p class="section-intro">Residential plumbing is easier to understand once you split it into three connected systems: water supply, drains and waste, and vents.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="tag neutral mono">System 01</span>
+        <h3>Water Supply</h3>
+        <p>Pressurized water enters the home and is distributed to faucets, showers, toilets, appliances, outdoor fixtures, and the water heater. Because supply piping is pressurized, a damaged pipe can release water quickly.</p>
+      </article>
+      <article class="card">
+        <span class="tag neutral mono">System 02</span>
+        <h3>Drain &amp; Waste</h3>
+        <p>Used water and waste leave the home through gravity-based drain lines. Slow drains, standing water, gurgling, and recurring backups can signal restrictions or a deeper sewer problem.</p>
+      </article>
+      <article class="card">
+        <span class="tag neutral mono">System 03</span>
+        <h3>Vents</h3>
+        <p>Vent piping helps the drainage system maintain proper air pressure, while traps help keep sewer gases from entering living spaces.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="problems" class="problems-bg">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Problem → Meaning → Action</span>
+      <h2>8 common plumbing problems to recognize</h2>
+    </div>
+    <div class="quick-answer">
+      <strong>Fast rule:</strong> a one-time minor issue may be local. A problem that keeps returning, affects multiple fixtures, causes hidden moisture, or involves sewage, electricity, or gas deserves professional diagnosis.
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <span class="tag neutral">Common</span>
+        <h3>1. Leaking Faucets or Pipes</h3>
+        <p><strong>Watch for:</strong> dripping, damp cabinets, water stains, corrosion, musty odors, or unexplained water use.</p>
+        <p><strong>May mean:</strong> worn fixture parts, loose connections, failed valves, or concealed pipe damage.</p>
+        <p><strong>Next step:</strong> repair visible minor leaks promptly. Hidden, pressurized, ceiling, or wall leaks need professional location and repair.</p>
+      </article>
+      <article class="card">
+        <span class="tag neutral">Frequent</span>
+        <h3>2. Slow or Clogged Drains</h3>
+        <p><strong>Watch for:</strong> slow drainage, standing water, bad odors, bubbling, or a clog that keeps returning.</p>
+        <p><strong>May mean:</strong> local debris or grease, a deeper restriction, root intrusion, or a damaged sewer line.</p>
+        <p><strong>Next step:</strong> a simple clog may respond to a plunger or mechanical cleaning. Recurring or multi-fixture clogs need deeper diagnosis.</p>
+      </article>
+      <article class="card">
+        <span class="tag neutral">Water Waste</span>
+        <h3>3. Running Toilet</h3>
+        <p><strong>Watch for:</strong> the toilet refilling with nobody flushing, or water continuously moving from tank to bowl.</p>
+        <p><strong>May mean:</strong> a worn flapper, fill-valve problem, or incorrect tank level.</p>
+        <p><strong>Next step:</strong> check the tank components and fix the cause rather than accepting constant water loss.</p>
+      </article>
+      <article class="card">
+        <span class="tag neutral">Diagnostic</span>
+        <h3>4. Low Water Pressure</h3>
+        <p><strong>Watch for:</strong> weak flow from one fixture, one part of the house, or the whole property.</p>
+        <p><strong>May mean:</strong> fixture buildup, a partially closed valve, a pressure-control issue, or aging piping.</p>
+        <p><strong>Next step:</strong> figure out whether the problem is local or house-wide before replacing fixtures.</p>
+      </article>
+      <article class="card">
+        <span class="tag warn">Higher Risk</span>
+        <h3>5. Water Heater Problems</h3>
+        <p><strong>Watch for:</strong> no hot water, inconsistent temperature, tank leaks, corrosion, strange noises, or discolored hot water.</p>
+        <p><strong>May mean:</strong> sediment, component failure, tank deterioration, or a gas/electrical problem.</p>
+        <p><strong>Next step:</strong> leave complex water-heater repairs to a qualified professional — plumbing, electricity, or gas may be involved.</p>
+      </article>
+      <article class="card">
+        <span class="tag danger">Urgent</span>
+        <h3>6. Sewer Line Problems</h3>
+        <p><strong>Watch for:</strong> multiple drains backing up, gurgling throughout the home, sewage at low drains, or persistent sewer odors.</p>
+        <p><strong>May mean:</strong> a main-line blockage, roots, damaged piping, or a collapsed section.</p>
+        <p><strong>Next step:</strong> stop unnecessary water use and arrange drain/sewer diagnosis before the backup worsens.</p>
+      </article>
+      <article class="card">
+        <span class="tag neutral">Hidden Damage</span>
+        <h3>7. Hidden Water Leaks</h3>
+        <p><strong>Watch for:</strong> rising water bills, damp drywall, warm flooring, peeling paint, mold, musty odors, or meter movement while fixtures are off.</p>
+        <p><strong>May mean:</strong> concealed pipe, slab, appliance, or supply-line leakage.</p>
+        <p><strong>Next step:</strong> use meter checks and professional leak detection before opening walls or flooring unnecessarily.</p>
+      </article>
+      <article class="card">
+        <span class="tag danger">Emergency</span>
+        <h3>8. Burst Pipe</h3>
+        <p><strong>Watch for:</strong> sudden flooding, spraying water, rapid pressure loss, or water spreading through ceilings and walls.</p>
+        <p><strong>Immediate action:</strong> shut off the main water supply if safely accessible. Stay away from water near electrical equipment.</p>
+        <p><strong>Next step:</strong> the damaged section should be isolated, repaired or replaced, then checked for related damage.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="costs">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Budgeting</span>
+      <h2>How much can plumbing repair cost?</h2>
+      <p class="section-intro">There's no single plumbing price — the final cost depends on diagnosis, labor, materials, access, urgency, local market conditions, permits, and any restoration required.</p>
+    </div>
+    <table class="cost-table">
+      <thead>
+        <tr><th>Issue</th><th>Typical Cost Consideration</th><th>What Can Increase the Price?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Minor fixture repair</td><td>Usually one of the lower-cost categories.</td><td>Premium fixtures, damaged shutoff valves, difficult access.</td></tr>
+        <tr><td>Drain clog</td><td>Depends on whether the blockage is local or deeper.</td><td>Main-line access, camera inspection, roots, damaged pipe.</td></tr>
+        <tr><td>Pipe leak</td><td>Can range from a small exposed repair to a major concealed repair.</td><td>Walls, ceilings, slab access, pipe material, water damage.</td></tr>
+        <tr><td>Water heater</td><td>Repair is usually less than full replacement.</td><td>Unit type, capacity, gas/electrical work, venting, code upgrades.</td></tr>
+        <tr><td>Main water or sewer line</td><td>Often one of the more expensive plumbing categories.</td><td>Excavation, depth, landscaping, concrete, replacement length.</td></tr>
+        <tr><td>Emergency service</td><td>After-hours and urgent response commonly cost more.</td><td>Nights, weekends, holidays, immediate stabilization, specialty parts.</td></tr>
+      </tbody>
+    </table>
+    <div class="quick-answer">
+      <strong>Cost-saving principle:</strong> the cheapest time to address a plumbing problem is often when it first becomes noticeable. Delaying a small leak or recurring clog can expand the repair from one component to walls, flooring, cabinetry, or sewer work.
+    </div>
+  </div>
+</section>
+
+<section id="maintenance" class="problems-bg">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Preventive Care</span>
+      <h2>Maintenance that can prevent expensive repairs</h2>
+      <p class="section-intro">Routine checks don't eliminate every plumbing failure, but they help catch leaks, corrosion, drainage problems, and equipment wear before the damage spreads.</p>
+    </div>
+    <ul class="checklist">
+      <li>Inspect beneath sinks for moisture.</li>
+      <li>Look around toilets for leaks or movement.</li>
+      <li>Check visible pipe joints for corrosion.</li>
+      <li>Monitor monthly water consumption.</li>
+      <li>Know where the main shutoff valve is.</li>
+      <li>Keep grease and wipes out of drains.</li>
+      <li>Inspect washer and dishwasher hoses.</li>
+      <li>Pay attention to water-pressure changes.</li>
+      <li>Investigate unusual plumbing noises.</li>
+      <li>Keep rarely-used drain traps from drying out.</li>
+      <li>Check the water heater for leaks or corrosion.</li>
+      <li>Take recurring drain problems seriously.</li>
+      <li>Consider a leak-monitoring device.</li>
+      <li>Schedule inspection when symptoms suggest hidden damage.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">DIY vs Professional</span>
+      <h2>When can you fix plumbing yourself?</h2>
+      <p class="section-intro">The right question isn't only "can I do this?" — it's also "what happens if I diagnose it incorrectly?"</p>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <span class="tag safe">Usually Lower Risk</span>
+        <h3>DIY may be reasonable for</h3>
+        <p>Cleaning an accessible faucet aerator, replacing a simple toilet flapper, plunging a straightforward clog, removing visible hair from a drain, or checking exposed plumbing for leaks.</p>
+      </article>
+      <article class="card">
+        <span class="tag danger">Professional Recommended</span>
+        <h3>Call a plumber for</h3>
+        <p>Burst or concealed pipes, sewer backups and recurring multi-drain clogs, main water-line failures, extensive repiping, complex water-heater problems, gas-line work, or repairs involving excavation or permits.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="emergency" class="emergency">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow" style="color:#8fc9c9">Emergency Plumbing</span>
+      <h2>What should you do during a plumbing emergency?</h2>
+      <p class="section-intro">The priority is damage control without creating a second hazard. Water, electricity, sewage, and gas each require different precautions.</p>
+    </div>
+    <div class="emergency-grid">
+      <article class="card">
+        <h3>Burst Pipe or Major Leak</h3>
+        <p><strong>Do:</strong> shut off the main water supply if safely accessible, and move valuables away from spreading water.</p>
+        <p><strong>Do not:</strong> enter standing water near outlets, appliances, or electrical panels.</p>
+      </article>
+      <article class="card">
+        <h3>Sewage Backup</h3>
+        <p><strong>Do:</strong> stop flushing and stop unnecessary water use. Keep children and pets away.</p>
+        <p><strong>Do not:</strong> continue running showers, washers, or dishwashers into a backed-up sewer system.</p>
+      </article>
+      <article class="card">
+        <h3>Water Near Electricity</h3>
+        <p><strong>Do:</strong> keep everyone away from the wet area and contact qualified electrical help.</p>
+        <p><strong>Do not:</strong> walk through standing water to reach a breaker or touch submerged equipment.</p>
+      </article>
+      <article class="card">
+        <h3>Suspected Gas Leak</h3>
+        <p><strong>Do:</strong> leave the area immediately and call emergency services from a safe location.</p>
+        <p><strong>Do not:</strong> use switches, flames, vehicles, or electrical equipment in the suspected leak area.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Quick Answers</span>
+      <h2>Frequently asked plumbing questions</h2>
+    </div>
+    <details open>
+      <summary>What is the most common plumbing problem?</summary>
+      <p>Leaks, clogged drains, running toilets, water-pressure problems, and water-heater issues are among the most common residential plumbing concerns. Recurring problems deserve diagnosis rather than repeated temporary fixes.</p>
+    </details>
+    <details>
+      <summary>How can I tell if my house has a hidden water leak?</summary>
+      <p>Turn off intentional water use and check your water meter. If the reading changes when no water should be flowing, a hidden leak may be present. Damp walls, musty odors, unexplained bills, and water sounds are additional warning signs.</p>
+    </details>
+    <details>
+      <summary>Why do several drains clog at the same time?</summary>
+      <p>Multiple affected fixtures can indicate a shared drain or main sewer-line problem instead of several independent clogs. Stop unnecessary water use if wastewater begins backing up.</p>
+    </details>
+    <details>
+      <summary>When is a plumbing problem an emergency?</summary>
+      <p>Burst pipes, uncontrolled leaks, sewage entering living areas, major water near electrical equipment, main water-line failures, and suspected gas leaks should be treated urgently.</p>
+    </details>
+    <details>
+      <summary>Can a small leak increase my water bill?</summary>
+      <p>Yes. Small leaks can waste water continuously, especially running toilets and dripping fixtures. Monitoring water use is one of the simplest ways to spot an abnormal pattern early.</p>
+    </details>
+    <details>
+      <summary>Should I repair plumbing myself or call a professional?</summary>
+      <p>Simple visible maintenance may be suitable for DIY. Hidden leaks, sewer problems, gas lines, major pipe failures, and complex water-heater work are safer left to qualified professionals.</p>
+    </details>
+
+    <div class="cta">
+      <div>
+        <h3>Need help from a local plumber?</h3>
+        <p>Homeowners in the Covington area can review available services from a plumber in Covington, LA for diagnosis and repair options.</p>
+      </div>
+      <a class="btn btn-primary" href="https://plumberscovingtonla.com/" style="background:var(--copper);border-color:var(--copper)">Get Local Plumbing Help</a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:1rem">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Final Takeaway</span>
+      <h2>Pay attention before your plumbing demands attention</h2>
+      <p class="section-intro">Plumbing systems often give warning signs before a major failure. A slow drain gets slower. A small stain spreads. A running toilet raises the water bill. A recurring clog can become a sewer backup.</p>
+    </div>
+    <div class="quick-answer">
+      <strong>Inspect. Monitor. Maintain. Act early.</strong> Know where the water shutoff is, investigate recurring symptoms, keep drains clear, maintain the water heater, and understand when a plumbing problem crosses from inconvenience into a safety or property-damage risk.
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="container references">
+    <h3>Research References</h3>
+    <ul>
+      <li>U.S. EPA WaterSense — household leaks, water efficiency, and maintenance guidance.</li>
+      <li>Roto-Rooter — annual home plumbing maintenance recommendations.</li>
+      <li>Mr. Rooter — common residential plumbing and drain problem guidance.</li>
+      <li>This Old House — residential plumbing system and homeowner repair guidance.</li>
+      <li>Angi — national plumbing and emergency plumbing cost guidance.</li>
+    </ul>
+    <em>Note: plumbing prices vary by location, materials, access, urgency, permits, and project scope. This page is educational and does not replace an on-site professional diagnosis.</em>
+  </div>
+</section>
+
+</main>
+
+<div class="pipe-rule copper"></div>
+<footer>
+  <div class="container">
+    <strong>Home Plumbing Guide</strong>
+    <p>Educational homeowner resource for plumbing maintenance, repairs, and emergency preparedness.</p>
+  </div>
+</footer>
+
+</body>
+</html>
